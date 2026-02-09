@@ -3,9 +3,7 @@ Imports Data.ConnectionStringData
 Imports Data.LoginData
 Imports Microsoft.Data.SqlClient
 
-
 Public Class LoginDLL
-
     Shared Query As String = "SELECT * FROM dbo.Login WHERE ID=1"
     Public Shared Function GetLogin() As DataTable
         Try
@@ -28,9 +26,6 @@ Public Class LoginDLL
             Using Connection As New SqlConnection(SQLConnectionString)
                 Using Adapter As New SqlDataAdapter(Query, Connection)
                     Using Builder As New SqlCommandBuilder(Adapter)
-                        ' Set the quote characters for SQL identifiers
-                        ' Builder.QuotePrefix = "["
-                        ' Builder.QuoteSuffix = "]"
                         ' Fill only the schema (columns, PKs, constraints) from the source
                         Adapter.FillSchema(LoginTable, SchemaType.Source)
                         Adapter.Update(LoginTable)

@@ -88,9 +88,11 @@ Partial Class FormCalculate
         ViewToolStripMenuItem = New ToolStripMenuItem()
         ViewRecordToolStripMenuItem = New ToolStripMenuItem()
         EditToolStripMenuItem = New ToolStripMenuItem()
-        EditUsersToolStripMenuItem = New ToolStripMenuItem()
+        EditRoomUserToolStripMenuItem = New ToolStripMenuItem()
         ChangeUnitPriceToolStripMenuItem = New ToolStripMenuItem()
         ChangePasswordToolStripMenuItem1 = New ToolStripMenuItem()
+        btnSubmitData = New Button()
+        Label1 = New Label()
         MenuStrip1.SuspendLayout()
         SuspendLayout()
         ' 
@@ -644,9 +646,9 @@ Partial Class FormCalculate
         ' btnSavedata
         ' 
         btnSavedata.Anchor = AnchorStyles.Top
-        btnSavedata.Location = New Point(197, 887)
+        btnSavedata.Location = New Point(336, 890)
         btnSavedata.Name = "btnSavedata"
-        btnSavedata.Size = New Size(162, 32)
+        btnSavedata.Size = New Size(88, 32)
         btnSavedata.TabIndex = 108
         btnSavedata.Text = "Save Data"
         btnSavedata.UseVisualStyleBackColor = True
@@ -670,13 +672,13 @@ Partial Class FormCalculate
         ' SaveDataToolStripMenuItem
         ' 
         SaveDataToolStripMenuItem.Name = "SaveDataToolStripMenuItem"
-        SaveDataToolStripMenuItem.Size = New Size(180, 22)
+        SaveDataToolStripMenuItem.Size = New Size(134, 22)
         SaveDataToolStripMenuItem.Text = "Save Data"
         ' 
         ' ExitToolStripMenuItem
         ' 
         ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
-        ExitToolStripMenuItem.Size = New Size(180, 22)
+        ExitToolStripMenuItem.Size = New Size(134, 22)
         ExitToolStripMenuItem.Text = "Exit"
         ' 
         ' ViewToolStripMenuItem
@@ -694,16 +696,16 @@ Partial Class FormCalculate
         ' 
         ' EditToolStripMenuItem
         ' 
-        EditToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {EditUsersToolStripMenuItem, ChangeUnitPriceToolStripMenuItem, ChangePasswordToolStripMenuItem1})
+        EditToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {EditRoomUserToolStripMenuItem, ChangeUnitPriceToolStripMenuItem, ChangePasswordToolStripMenuItem1})
         EditToolStripMenuItem.Name = "EditToolStripMenuItem"
         EditToolStripMenuItem.Size = New Size(42, 21)
         EditToolStripMenuItem.Text = "Edit"
         ' 
-        ' EditUsersToolStripMenuItem
+        ' EditRoomUserToolStripMenuItem
         ' 
-        EditUsersToolStripMenuItem.Name = "EditUsersToolStripMenuItem"
-        EditUsersToolStripMenuItem.Size = New Size(180, 22)
-        EditUsersToolStripMenuItem.Text = "Edit Users"
+        EditRoomUserToolStripMenuItem.Name = "EditRoomUserToolStripMenuItem"
+        EditRoomUserToolStripMenuItem.Size = New Size(180, 22)
+        EditRoomUserToolStripMenuItem.Text = "Edit RoomUser"
         ' 
         ' ChangeUnitPriceToolStripMenuItem
         ' 
@@ -717,12 +719,34 @@ Partial Class FormCalculate
         ChangePasswordToolStripMenuItem1.Size = New Size(180, 22)
         ChangePasswordToolStripMenuItem1.Text = "Change Password"
         ' 
+        ' btnSubmitData
+        ' 
+        btnSubmitData.Anchor = AnchorStyles.Top
+        btnSubmitData.Location = New Point(198, 890)
+        btnSubmitData.Name = "btnSubmitData"
+        btnSubmitData.Size = New Size(88, 32)
+        btnSubmitData.TabIndex = 110
+        btnSubmitData.Text = "Submit Data"
+        btnSubmitData.UseVisualStyleBackColor = True
+        ' 
+        ' Label1
+        ' 
+        Label1.AutoSize = True
+        Label1.Font = New Font("Microsoft YaHei UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label1.Location = New Point(288, 888)
+        Label1.Name = "Label1"
+        Label1.Size = New Size(46, 39)
+        Label1.TabIndex = 111
+        Label1.Text = "→"
+        ' 
         ' FormCalculate
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 17.0F)
         AutoScaleMode = AutoScaleMode.Font
         AutoScroll = True
         ClientSize = New Size(549, 961)
+        Controls.Add(Label1)
+        Controls.Add(btnSubmitData)
         Controls.Add(btnSavedata)
         Controls.Add(Label96)
         Controls.Add(txtRoomNumber)
@@ -856,9 +880,11 @@ Partial Class FormCalculate
     Friend WithEvents SaveDataToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ExitToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents EditToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents EditUsersToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents EditRoomUserToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ChangeUnitPriceToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ChangePasswordToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents ViewToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents ViewRecordToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents btnSubmitData As Button
+    Friend WithEvents Label1 As Label
 End Class

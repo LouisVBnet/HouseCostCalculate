@@ -10,13 +10,18 @@ Public Class FormLogin
         'Login datatable from database 
         GetLoginLogic()
         DataTabletoLogin()
-        txtUserName.DataBindings.Add("Text", LoginTable.DefaultView, "UserName", True, DataSourceUpdateMode.Never)
-        txtPassword.DataBindings.Add("Text", LoginTable.DefaultView, "Password", True, DataSourceUpdateMode.Never)
     End Sub
 
+    '  Private Sub FormLogin_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+    '     DataTabletoLogin()
+    '   End Sub
+
+    'textbox databinding
     Public Sub DataTabletoLogin()
         LoginUserName = LoginTable.Rows(0)("UserName").ToString()
         LoginPassword = LoginTable.Rows(0)("Password").ToString()
+        txtUserName.Text = LoginTable.Rows(0)("UserName").ToString()
+        txtPassword.Text = LoginTable.Rows(0)("Password").ToString()
     End Sub
 
     Private Sub btnLogin_Click(sender As Object, e As EventArgs) Handles btnLogin.Click, btnLogin.Enter

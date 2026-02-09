@@ -4,15 +4,23 @@ Imports Data.ConnectionStringData
 Imports Data.RecordData
 
 Public Class SaveRecordDLL
-
     Public Shared Sub InitializeRecordTable()
-        'initialize RecordTable, get schema column names from database
-        Dim query As String = "SELECT * FROM dbo.Record"
+        'initialize RecordTable, get schema column names from database, get last ID
+        Dim query As String = "SELECT * FROM dbo.Record; SELECT SCOPE_IDENTITY();"
         Try
             RecordTable.Clear()
+            RecordTableSubmit.Clear()
             Using Connection As New SqlConnection(SQLConnectionString)
-                Using Adapter As New SqlDataAdapter(query, Connection)
-                    Adapter.FillSchema(RecordTable, SchemaType.Source)
+                Connection.Open()
+                Using Command As New SqlCommand(query, Connection)
+                    Using Adapter As New SqlDataAdapter(query, Connection)
+                        Adapter.FillSchema(RecordTable, SchemaType.Source)
+                        Adapter.FillSchema(RecordTableSubmit, SchemaType.Source)
+                        Dim result As Object = Command.ExecuteScalar()
+                        If result IsNot Nothing AndAlso Not IsDBNull(result) Then
+                            LastID = Convert.ToInt32(result)
+                        End If
+                    End Using
                 End Using
             End Using
         Catch ex As Exception
@@ -41,6 +49,7 @@ Public Class SaveRecordDLL
         Try
             Using Connection As New SqlConnection(SQLConnectionString)
                 Connection.Open()
+                'ID is auto increment in database, no need to add
                 Dim query As String = "INSERT INTO Record
 (RoomNumber, 
  HouseCostStartDate, 
@@ -158,15 +167,15 @@ VALUES
         End Try
     End Function
 
-    Public Shared Sub ChangeRecord()
+    Public Shared Sub ChangeRecord(recordtable As DataTable)
         Dim query As String = "SELECT * FROM dbo.Record"
         Try
             Using Connection As New SqlConnection(SQLConnectionString)
                 Using Adapter As New SqlDataAdapter(query, Connection)
                     Using Builder As New SqlCommandBuilder(Adapter)
                         ' Fill only the schema (columns, PKs, constraints) from the source
-                        Adapter.FillSchema(RecordTable, SchemaType.Source)
-                        Adapter.Update(RecordTable)
+                        Adapter.FillSchema(recordtable, SchemaType.Source)
+                        Adapter.Update(recordtable)
                     End Using
                 End Using
             End Using

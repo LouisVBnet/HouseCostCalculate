@@ -38,4 +38,3 @@ Public Class UnitPriceDLL
 
     End Sub
 End Class
-

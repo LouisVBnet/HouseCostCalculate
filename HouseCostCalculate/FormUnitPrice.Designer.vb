@@ -66,12 +66,13 @@ Partial Class FormUnitPrice
         DataGridViewCellStyle1.WrapMode = DataGridViewTriState.True
         dgvUnitPrice.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
         dgvUnitPrice.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        dgvUnitPrice.Dock = DockStyle.Fill
         dgvUnitPrice.EditMode = DataGridViewEditMode.EditOnEnter
-        dgvUnitPrice.Location = New Point(12, 12)
+        dgvUnitPrice.Location = New Point(0, 0)
         dgvUnitPrice.Name = "dgvUnitPrice"
         DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter
         dgvUnitPrice.RowsDefaultCellStyle = DataGridViewCellStyle2
-        dgvUnitPrice.Size = New Size(951, 196)
+        dgvUnitPrice.Size = New Size(1190, 312)
         dgvUnitPrice.TabIndex = 29
         ' 
         ' PrintPreviewDialog1

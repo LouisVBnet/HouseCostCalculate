@@ -23,6 +23,7 @@ Public Class FormRecord
         Catch ex As Exception
             MessageBox.Show(ex.Message, "Load record fail", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
+        FormRecordChart.Show()
     End Sub
 
     'export record to excel
@@ -55,7 +56,7 @@ Public Class FormRecord
             If dgvRecord.IsCurrentRowDirty Then
                 dgvRecord.CommitEdit(DataGridViewDataErrorContexts.Commit)
             End If
-            ChangeRecordLogic()
+            ChangeRecordLogic(RecordTable)
             MessageBox.Show("Changes saved successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information)
             AddRowToolStripMenuItem.Enabled = False
             DeleteRowToolStripMenuItem.Enabled = False
@@ -88,5 +89,9 @@ Public Class FormRecord
     Private Sub ExitToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExitToolStripMenuItem.Click
         Me.Hide()
         FormCalculate.Show()
+    End Sub
+
+    Private Sub ViewChartToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ViewChartToolStripMenuItem.Click
+        FormRecordChart.Show()
     End Sub
 End Class

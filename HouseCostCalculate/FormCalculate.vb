@@ -17,6 +17,8 @@ Public Class FormCalculate
     Dim WaterCostDivideNum As Integer
     Dim SubWaterCostDivideNum As Integer
 
+    '   Dim idincrease As Integer = 1
+
     'ui
     Private Sub FormCalculate_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtRoomNumber.SelectedIndex = 0
@@ -38,13 +40,18 @@ Public Class FormCalculate
         GetUnitPriceLogic()
         DataTabletoRoomPrice()
 
-        'binding unit price to textbox,so when unit price datatable is changed, iit will be updated here automatically.   
+        'initialize RecordTable, get schema column names from database
+        InitializeRecordTableLogic()
+        RecordTableSubmit.Columns("ID").ReadOnly = False
+        'binding unit price to textbox,so when unit price datatable is changed, it will be updated here automatically.   
         txtEleUnitePrice.DataBindings.Add("Text", UnitPriceTable.DefaultView, "ElectricityUnitPrice", True, DataSourceUpdateMode.Never, 0.00)
         txtSubEleUnitPrice.DataBindings.Add("Text", UnitPriceTable.DefaultView, "ElectricityUnitPrice", True, DataSourceUpdateMode.Never, 0.00)
         txtWaterUnitPrice.DataBindings.Add("Text", UnitPriceTable.DefaultView, "WaterUnitPrice", True, DataSourceUpdateMode.Never, 0.00)
         txtSubWaterUnitPrice.DataBindings.Add("Text", UnitPriceTable.DefaultView, "WaterUnitPrice", True, DataSourceUpdateMode.Never, 0.00)
-    End Sub
 
+        btnSavedata.Enabled = False
+        SaveDataToolStripMenuItem.Enabled = False
+    End Sub
 
     Public Sub DataTabletoRoomPrice()
         RoomEastUnitPrice = Convert.ToInt32(UnitPriceTable.Rows(0)("RoomEastUnitPrice"))
@@ -122,18 +129,74 @@ Public Class FormCalculate
         End Try
     End Sub
 
-    Private Sub ImportdataToolStripMenuItem_Click(sender As Object, e As EventArgs)
 
+
+    Private Sub btnSubmitData_Click(sender As Object, e As EventArgs) Handles btnSubmitData.Click
+        FormRecordSubmit.Show()
+        btnSavedata.Enabled = True
+        SaveDataToolStripMenuItem.Enabled = True
+        Dim rows As DataRow = RecordTableSubmit.NewRow()
+        'add data to datatable row
+        rows("RoomNumber") = txtRoomNumber.Text
+        rows("HouseCostStartDate") = HouseCostStartDate.Value
+        rows("HouseCostEndDate") = HouseCostEndDate.Value
+        rows("HouseCost") = txtHouseCost.Text
+        rows("Others") = txtOthers.Text
+        rows("ElectricityStartDate") = EleStartDate.Value
+        rows("ElectricityEndDate") = EleEndDate.Value
+        rows("ElectricityStartValue") = txtEleStartValue.Text
+        rows("ElectricityEndValue") = txtEleEndValue.Text
+        rows("ElectricityUsed") = txtEleUsed.Text
+        rows("ElectricityUnitPrice") = txtEleUnitePrice.Text
+        rows("ElectricityCost") = txtEleCost.Text
+        rows("SubElectricityStartDate") = SubEleStartDate.Value
+        rows("SubElectricityEndDate") = SubEleEndDate.Value
+        rows("SubElectricityStartValue") = txtSubEleStartValue.Text
+        rows("SubElectricityEndValue") = txtSubEleEndValue.Text
+        rows("SubElectricityUsed") = txtSubEleUsed.Text
+        rows("SubElectricityUnitPrice") = txtSubEleUnitPrice.Text
+        rows("SubElectricityCost") = txtSubEleCost.Text
+        rows("WaterStartDate") = WaterStartDate.Value
+        rows("WaterEndDate") = WaterEndDate.Value
+        rows("WaterStartValue") = txtWaterStartValue.Text
+        rows("WaterEndValue") = txtWaterEndValue.Text
+        rows("WaterUsed") = txtWaterUsed.Text
+        rows("WaterUnitPrice") = txtWaterUnitPrice.Text
+        rows("WaterCost") = txtWaterCost.Text
+        rows("SubWaterStartDate") = SubWaterStartDate.Value
+        rows("SubWaterEndDate") = SubWaterEndDate.Value
+        rows("SubWaterStartValue") = txtSubWaterStartValue.Text
+        rows("SubWaterEndValue") = txtSubWaterEndValue.Text
+        rows("SubWaterUsed") = txtSubWaterUsed.Text
+        rows("SubWaterUnitPrice") = txtSubWaterUnitPrice.Text
+        rows("SubWaterCost") = txtSubWaterCost.Text
+        rows("TotalCost") = txtTotalCost.Text
+
+        RecordTableSubmit.Rows.Add(rows)
     End Sub
 
-    Private Sub ExitToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExitToolStripMenuItem.Click
+    Private Sub btnSavedata_Click(sender As Object, e As EventArgs) Handles btnSavedata.Click
+        btnSavedata.Enabled = False
+        SaveDataToolStripMenuItem.Enabled = False
+        Try
+            ChangeRecordLogic(RecordTableSubmit)
+            MessageBox.Show("Save record to database successfully", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            RecordTableSubmit.Clear()
+        Catch ex As Exception
+            MessageBox.Show("Can not save data to the database" & ex.Message, "Save fail", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub SaveDataToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveDataToolStripMenuItem.Click
+        btnSavedata.PerformClick()
+    End Sub
+    Private Sub ViewRecordToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ViewRecordToolStripMenuItem.Click
         Me.Hide()
-        FormLogin.Close()
-        'start form is formlogin, close the start form will close the whole application.
+        FormRecord.Show()
     End Sub
 
-    Private Sub EditUsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles EditUsersToolStripMenuItem.Click
-        FormAdmin.Show()
+    Private Sub EditRoomUserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles EditRoomUserToolStripMenuItem.Click
+        FormRoomUser.Show()
     End Sub
 
     Private Sub ChangeUnitPriceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ChangeUnitPriceToolStripMenuItem.Click
@@ -145,61 +208,40 @@ Public Class FormCalculate
         FormPassword.Show()
     End Sub
 
-    Private Sub btnSavedata_Click(sender As Object, e As EventArgs) Handles btnSavedata.Click
-        Try
-            'initialize RecordTable, get schema column names from database
-            InitializeRecordTableLogic()
-
-            'add data to datatable row
-            Dim row As DataRow = RecordTable.NewRow()
-            row("RoomNumber") = txtRoomNumber.Text
-            row("HouseCostStartDate") = HouseCostStartDate.Value
-            row("HouseCostEndDate") = HouseCostEndDate.Value
-            row("HouseCost") = txtHouseCost.Text
-            row("Others") = txtOthers.Text
-            row("ElectricityStartDate") = EleStartDate.Value
-            row("ElectricityEndDate") = EleEndDate.Value
-            row("ElectricityStartValue") = txtEleStartValue.Text
-            row("ElectricityEndValue") = txtEleEndValue.Text
-            row("ElectricityUsed") = txtEleUsed.Text
-            row("ElectricityUnitPrice") = txtEleUnitePrice.Text
-            row("ElectricityCost") = txtEleCost.Text
-            row("SubElectricityStartDate") = SubEleStartDate.Value
-            row("SubElectricityEndDate") = SubEleEndDate.Value
-            row("SubElectricityStartValue") = txtSubEleStartValue.Text
-            row("SubElectricityEndValue") = txtSubEleEndValue.Text
-            row("SubElectricityUsed") = txtSubEleUsed.Text
-            row("SubElectricityUnitPrice") = txtSubEleUnitPrice.Text
-            row("SubElectricityCost") = txtSubEleCost.Text
-            row("WaterStartDate") = WaterStartDate.Value
-            row("WaterEndDate") = WaterEndDate.Value
-            row("WaterStartValue") = txtWaterStartValue.Text
-            row("WaterEndValue") = txtWaterEndValue.Text
-            row("WaterUsed") = txtWaterUsed.Text
-            row("WaterUnitPrice") = txtWaterUnitPrice.Text
-            row("WaterCost") = txtWaterCost.Text
-            row("SubWaterStartDate") = SubWaterStartDate.Value
-            row("SubWaterEndDate") = SubWaterEndDate.Value
-            row("SubWaterStartValue") = txtSubWaterStartValue.Text
-            row("SubWaterEndValue") = txtSubWaterEndValue.Text
-            row("SubWaterUsed") = txtSubWaterUsed.Text
-            row("SubWaterUnitPrice") = txtSubWaterUnitPrice.Text
-            row("SubWaterCost") = txtSubWaterCost.Text
-            row("TotalCost") = txtTotalCost.Text
-            RecordTable.Rows.Add(row)
-            SaveRecordLogic(row)
-            MessageBox.Show("Save record to database successfully", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information)
-        Catch ex As Exception
-            MessageBox.Show("Can not save data to the database" & ex.Message, "Save fail", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
+    Private Sub txtHouseCost_GotFocus(sender As Object, e As EventArgs) Handles txtHouseCost.GotFocus
+        txtHouseCost.SelectAll()
+    End Sub
+    Private Sub txtOthers_GotFocus(sender As Object, e As EventArgs) Handles txtOthers.GotFocus
+        txtOthers.SelectAll()
+    End Sub
+    Private Sub txtEleStartValue_GotFocus(sender As Object, e As EventArgs) Handles txtEleStartValue.GotFocus
+        txtEleStartValue.SelectAll()
+    End Sub
+    Private Sub txtEleEndValue_GotFocus(sender As Object, e As EventArgs) Handles txtEleEndValue.GotFocus
+        txtEleEndValue.SelectAll()
+    End Sub
+    Private Sub txtSubEleStartValue_GotFocus(sender As Object, e As EventArgs) Handles txtSubEleStartValue.GotFocus
+        txtSubEleStartValue.SelectAll()
+    End Sub
+    Private Sub txtSubEleEndValue_GotFocus(sender As Object, e As EventArgs) Handles txtSubEleEndValue.GotFocus
+        txtSubEleEndValue.SelectAll()
+    End Sub
+    Private Sub txtWaterStartValue_GotFocus(sender As Object, e As EventArgs) Handles txtWaterStartValue.GotFocus
+        txtWaterStartValue.SelectAll()
+    End Sub
+    Private Sub txtWaterEndValue_GotFocus(sender As Object, e As EventArgs) Handles txtWaterEndValue.GotFocus
+        txtWaterEndValue.SelectAll()
+    End Sub
+    Private Sub txtSubWaterStartValue_GotFocus(sender As Object, e As EventArgs) Handles txtSubWaterStartValue.GotFocus
+        txtSubWaterStartValue.SelectAll()
+    End Sub
+    Private Sub txtSubWaterEndValue_GotFocus(sender As Object, e As EventArgs) Handles txtSubWaterEndValue.GotFocus
+        txtSubWaterEndValue.SelectAll()
     End Sub
 
-    Private Sub ViewRecordToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ViewRecordToolStripMenuItem.Click
+    Private Sub ExitToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExitToolStripMenuItem.Click
         Me.Hide()
-        FormRecord.Show()
-    End Sub
-
-    Private Sub SaveDataToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveDataToolStripMenuItem.Click
-        btnSavedata.PerformClick()
+        FormLogin.Close()
+        'start form is formlogin, close the start form will close the whole application.
     End Sub
 End Class

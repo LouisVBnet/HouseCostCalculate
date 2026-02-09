@@ -18,7 +18,7 @@ Public Class RecordLogic
         SaveRecord(row)
     End Sub
 
-    Public Shared Sub ChangeRecordLogic()
-        ChangeRecord()
+    Public Shared Sub ChangeRecordLogic(recordtable As DataTable)
+        ChangeRecord(recordtable)
     End Sub
 End Class

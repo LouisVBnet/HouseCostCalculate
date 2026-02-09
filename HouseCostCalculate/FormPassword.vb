@@ -4,8 +4,9 @@ Public Class FormPassword
     Dim PhoneNumber As Integer
     Dim LoginUserName As String
     Dim LoginPassword As String
+
     Private Sub FormPassword_Load(sender As Object, e As EventArgs) Handles Me.Load
-        'two direction databinding
+        'LoginTable databinding
         'id column is readonly  
         dgvPassword.DataSource = LoginTable
         If dgvPassword.Rows.Count > 0 Then
@@ -13,10 +14,6 @@ Public Class FormPassword
         End If
 
         LoginPassword = LoginTable.Rows(0)("Password").ToString()
-
-        txtPhoneNumber.DataBindings.Add("Text", LoginTable.DefaultView, "PhoneNumber", True, DataSourceUpdateMode.OnPropertyChanged)
-        txtUserName.DataBindings.Add("Text", LoginTable.DefaultView, "UserName", True, DataSourceUpdateMode.OnPropertyChanged)
-        txtNewPassword.DataBindings.Add("Text", LoginTable.DefaultView, "Password", True, DataSourceUpdateMode.OnPropertyChanged)
     End Sub
 
     Public Sub boxSelect_SelectedIndexChanged(sender As Object, e As EventArgs) Handles boxSelect.SelectedIndexChanged
@@ -42,6 +39,9 @@ Public Class FormPassword
         If LoginPassword = txtPassword.Text Then
             If txtNewPassword.Text = txtSurePassword.Text Then
                 Try
+                    LoginTable.Rows(0)("PhoneNumber") = txtPhoneNumber.Text
+                    LoginTable.Rows(0)("UserName") = txtUserName.Text
+                    LoginTable.Rows(0)("Password") = txtNewPassword.Text
                     ChangeLoginLogic()
                     MessageBox.Show("you have changed the password.")
                     Me.Hide()

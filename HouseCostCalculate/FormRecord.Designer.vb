@@ -45,6 +45,7 @@ Partial Class FormRecord
         DeleteRowToolStripMenuItem = New ToolStripMenuItem()
         PreviousPageToolStripMenuItem = New ToolStripMenuItem()
         NextToolStripMenuItem = New ToolStripMenuItem()
+        ViewChartToolStripMenuItem = New ToolStripMenuItem()
         CType(dgvRecord, ComponentModel.ISupportInitialize).BeginInit()
         CType(RecordDataBindingSource, ComponentModel.ISupportInitialize).BeginInit()
         MenuStrip1.SuspendLayout()
@@ -52,7 +53,7 @@ Partial Class FormRecord
         ' 
         ' TXTEndDate
         ' 
-        TXTEndDate.Location = New Point(291, 45)
+        TXTEndDate.Location = New Point(291, 35)
         TXTEndDate.Name = "TXTEndDate"
         TXTEndDate.Size = New Size(134, 23)
         TXTEndDate.TabIndex = 6
@@ -60,7 +61,7 @@ Partial Class FormRecord
         ' 
         ' TXTStartDate
         ' 
-        TXTStartDate.Location = New Point(147, 46)
+        TXTStartDate.Location = New Point(147, 36)
         TXTStartDate.Name = "TXTStartDate"
         TXTStartDate.Size = New Size(120, 23)
         TXTStartDate.TabIndex = 5
@@ -70,7 +71,7 @@ Partial Class FormRecord
         ' 
         TXTRoomNumber.FormattingEnabled = True
         TXTRoomNumber.Items.AddRange(New Object() {"101RoomEast", "102RoomSouth", "103RoomWest"})
-        TXTRoomNumber.Location = New Point(21, 45)
+        TXTRoomNumber.Location = New Point(21, 35)
         TXTRoomNumber.Name = "TXTRoomNumber"
         TXTRoomNumber.Size = New Size(120, 25)
         TXTRoomNumber.TabIndex = 4
@@ -79,7 +80,7 @@ Partial Class FormRecord
         ' TextBox4
         ' 
         TextBox4.Enabled = False
-        TextBox4.Location = New Point(271, 45)
+        TextBox4.Location = New Point(271, 35)
         TextBox4.Name = "TextBox4"
         TextBox4.Size = New Size(17, 23)
         TextBox4.TabIndex = 7
@@ -88,7 +89,7 @@ Partial Class FormRecord
         ' 
         ' ButtonQuery
         ' 
-        ButtonQuery.Location = New Point(431, 45)
+        ButtonQuery.Location = New Point(431, 35)
         ButtonQuery.Name = "ButtonQuery"
         ButtonQuery.Size = New Size(75, 23)
         ButtonQuery.TabIndex = 8
@@ -122,8 +123,8 @@ Partial Class FormRecord
         DataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText
         DataGridViewCellStyle3.WrapMode = DataGridViewTriState.False
         dgvRecord.DefaultCellStyle = DataGridViewCellStyle3
-        dgvRecord.Dock = DockStyle.Fill
-        dgvRecord.Location = New Point(0, 25)
+        dgvRecord.Dock = DockStyle.Bottom
+        dgvRecord.Location = New Point(0, 60)
         dgvRecord.Name = "dgvRecord"
         DataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter
         DataGridViewCellStyle4.BackColor = SystemColors.Control
@@ -136,7 +137,7 @@ Partial Class FormRecord
         dgvRecord.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders
         DataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter
         dgvRecord.RowsDefaultCellStyle = DataGridViewCellStyle5
-        dgvRecord.Size = New Size(1175, 600)
+        dgvRecord.Size = New Size(1158, 600)
         dgvRecord.TabIndex = 9
         ' 
         ' RecordDataBindingSource
@@ -145,10 +146,10 @@ Partial Class FormRecord
         ' 
         ' MenuStrip1
         ' 
-        MenuStrip1.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem, EditToolStripMenuItem, AddRowToolStripMenuItem, DeleteRowToolStripMenuItem, PreviousPageToolStripMenuItem, NextToolStripMenuItem})
+        MenuStrip1.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem, EditToolStripMenuItem, AddRowToolStripMenuItem, DeleteRowToolStripMenuItem, PreviousPageToolStripMenuItem, NextToolStripMenuItem, ViewChartToolStripMenuItem})
         MenuStrip1.Location = New Point(0, 0)
         MenuStrip1.Name = "MenuStrip1"
-        MenuStrip1.Size = New Size(1175, 25)
+        MenuStrip1.Size = New Size(1158, 25)
         MenuStrip1.TabIndex = 10
         MenuStrip1.Text = "MenuStrip1"
         ' 
@@ -207,6 +208,12 @@ Partial Class FormRecord
         NextToolStripMenuItem.Size = New Size(80, 21)
         NextToolStripMenuItem.Text = "Next Page"
         ' 
+        ' ViewChartToolStripMenuItem
+        ' 
+        ViewChartToolStripMenuItem.Name = "ViewChartToolStripMenuItem"
+        ViewChartToolStripMenuItem.Size = New Size(82, 21)
+        ViewChartToolStripMenuItem.Text = "View Chart"
+        ' 
         ' FormRecord
         ' 
         AutoScaleDimensions = New SizeF(7F, 17F)
@@ -250,4 +257,5 @@ Partial Class FormRecord
     Friend WithEvents PreviousPageToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents NextToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RecordDataBindingSource As BindingSource
+    Friend WithEvents ViewChartToolStripMenuItem As ToolStripMenuItem
 End Class
